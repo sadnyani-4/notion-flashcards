@@ -284,7 +284,9 @@ function App() {
                       {currentCard.progress.status}
                     </span>
                   </div>
-                  <div className="card-text">{currentCard.question}</div>
+                  <div className="card-text-wrapper">
+                    <div className="card-text">{currentCard.question}</div>
+                  </div>
                   <div className="card-hint">Click or press Space to flip</div>
                 </div>
                 <div className="card-back">
@@ -292,7 +294,9 @@ function App() {
                     <span className="badge course-badge">{currentCard.course}</span>
                     <span className="answer-label">Answer</span>
                   </div>
-                  <div className="card-text">{currentCard.answer || "(No answer text)"}</div>
+                  <div className="card-text-wrapper">
+                    <div className="card-text">{currentCard.answer || "(No answer text)"}</div>
+                  </div>
                 </div>
               </div>
             </div>
