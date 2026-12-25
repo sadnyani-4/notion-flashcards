@@ -5,57 +5,99 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-    Ubuntu, Cantarell, sans-serif;
-  background-color: #f7f6f3;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji";
+  background-color: #ffffff;
   color: #37352f;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 28px 20px 40px;
+  padding: 40px 24px 48px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+/* Top bar */
 .top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e9e9e7;
 }
 
 .app-title {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: #37352f;
 }
 
-.course-select {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid #e0ded9;
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.course-select,
+.icon-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #e0dfdc;
   background: #ffffff;
   color: #37352f;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.12s ease;
 }
 
+.course-select:hover,
+.icon-btn:hover {
+  background: #f1f1ef;
+}
+
+.unlock-btn {
+  background: #37352f;
+  color: #ffffff;
+  border-color: #37352f;
+}
+
+.unlock-btn:hover {
+  background: #2f2d28;
+}
+
+/* Notion callout-style guest banner */
+.guest-banner {
+  background: #f1f1ef;
+  color: #37352f;
+  border: 1px solid #e9e9e7;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* Flat Notion property-style stats bar */
 .stats-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
 .stat-pill {
-  background: #ffffff;
-  border: 1px solid #e8e6e1;
-  border-radius: 10px;
+  background: #fbfbfa;
+  border: 1px solid #e9e9e7;
+  border-radius: 6px;
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -63,8 +105,8 @@ body {
 }
 
 .stat-num {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .stat-label {
@@ -73,11 +115,12 @@ body {
   margin-top: 2px;
 }
 
-.stat-pill.due .stat-num { color: #2f6fdb; }
-.stat-pill.new .stat-num { color: #6b5ce7; }
+.stat-pill.due .stat-num { color: #2383e2; }
+.stat-pill.new .stat-num { color: #6940a5; }
 .stat-pill.learning .stat-num { color: #d9730d; }
 .stat-pill.mastered .stat-num { color: #0f7b6c; }
 
+/* Main flashcard area */
 .main-area {
   flex: 1;
   display: flex;
@@ -112,9 +155,9 @@ body {
   inset: 0;
   backface-visibility: hidden;
   background: #ffffff;
-  border: 1px solid #e6e4de;
-  border-radius: 14px;
-  box-shadow: 0 4px 16px rgba(15, 15, 15, 0.05);
+  border: 1px solid #e9e9e7;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 15, 15, 0.04);
   padding: 24px 28px;
   display: flex;
   flex-direction: column;
@@ -123,7 +166,60 @@ body {
 
 .card-back {
   transform: rotateY(180deg);
-  background: #fcfcfb;
+  background: #fbfbfa;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f1ef;
+}
+
+/* Authentic Notion select tags */
+.badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0;
+}
+
+.course-badge {
+  background: #d3e5ef;
+  color: #183347;
+}
+
+.lecture-badge {
+  background: #e3e2e0;
+  color: #32302c;
+}
+
+.status-badge.status-new {
+  background: #e8deee;
+  color: #412454;
+}
+
+.status-badge.status-learning {
+  background: #fdecc8;
+  color: #402c1b;
+}
+
+.status-badge.status-mastered {
+  background: #dbeddb;
+  color: #1c3829;
+}
+
+.answer-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #787774;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-left: auto;
 }
 
 .card-text-wrapper {
@@ -135,75 +231,28 @@ body {
   padding-right: 4px;
 }
 
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  letter-spacing: 0.01em;
-}
-
-.course-badge {
-  background: #eef2ff;
-  color: #3730a3;
-}
-
-.lecture-badge {
-  background: #f1f0ec;
-  color: #55534e;
-}
-
-.status-badge.status-new {
-  background: #f3e8ff;
-  color: #6b21a8;
-}
-
-.status-badge.status-learning {
-  background: #ffedd5;
-  color: #c2410c;
-}
-
-.status-badge.status-mastered {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.answer-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #787774;
-  text-transform: uppercase;
-  margin-left: auto;
-}
-
 .card-text {
   margin: auto 0;
   text-align: center;
   font-size: 1.15rem;
-  line-height: 1.55;
+  line-height: 1.6;
+  color: #37352f;
   white-space: pre-wrap;
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
 .card-hint {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #9b9a97;
   text-align: center;
   margin-top: 12px;
 }
 
+/* Rating & browse buttons */
 .rating-area {
   width: 100%;
-  min-height: 60px;
+  min-height: 58px;
   display: flex;
   justify-content: center;
 }
@@ -212,75 +261,120 @@ body {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 
 .rate-btn {
-  border: none;
-  border-radius: 10px;
-  padding: 12px 8px;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.92rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  transition: transform 0.1s ease, opacity 0.15s ease;
+  gap: 2px;
+  transition: filter 0.12s ease;
 }
 
 .rate-btn:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  filter: brightness(0.96);
 }
 
 .rate-btn small {
   font-size: 0.72rem;
   font-weight: 400;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-.rate-btn.again { background: #e03e3e; }
-.rate-btn.hard { background: #d9730d; }
-.rate-btn.good { background: #2f6fdb; }
-.rate-btn.easy { background: #0f7b6c; }
+/* Soft Notion-tinted rating buttons */
+.rate-btn.again {
+  background: #ffe2dd;
+  color: #5d1715;
+  border-color: #f9ccc5;
+}
+
+.rate-btn.hard {
+  background: #fdecc8;
+  color: #402c1b;
+  border-color: #f5db9f;
+}
+
+.rate-btn.good {
+  background: #d3e5ef;
+  color: #183347;
+  border-color: #b7d3e3;
+}
+
+.rate-btn.easy {
+  background: #dbeddb;
+  color: #1c3829;
+  border-color: #b9ddb9;
+}
+
+.browse-buttons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+}
+
+.nav-btn {
+  border: 1px solid #e0dfdc;
+  background: #ffffff;
+  color: #37352f;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.nav-btn:hover {
+  background: #f1f1ef;
+}
 
 .primary-btn {
   background: #37352f;
   color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  border: 1px solid #37352f;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.12s ease;
 }
 
 .primary-btn:hover {
-  opacity: 0.9;
+  background: #2f2d28;
 }
 
 .show-answer-btn {
   width: 100%;
 }
 
+/* Empty & loading states */
 .empty-state {
-  background: #ffffff;
-  border: 1px solid #e6e4de;
-  border-radius: 14px;
+  background: #fbfbfa;
+  border: 1px solid #e9e9e7;
+  border-radius: 8px;
   padding: 40px 28px;
   text-align: center;
   width: 100%;
 }
 
 .empty-state h2 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .empty-state p {
   color: #787774;
+  font-size: 0.92rem;
   margin-bottom: 20px;
 }
 
@@ -288,10 +382,14 @@ body {
   text-align: center;
   margin-top: 80px;
   color: #787774;
+  font-size: 0.95rem;
 }
 
+/* Footer */
 .footer {
-  margin-top: 28px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #e9e9e7;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -302,9 +400,10 @@ body {
   background: none;
   border: none;
   color: #787774;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   cursor: pointer;
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .link-btn:hover {
@@ -312,87 +411,11 @@ body {
 }
 
 .divider {
-  color: #c7c6c2;
-}
-
-@media (max-width: 520px) {
-  .stats-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .rating-buttons {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .card-container {
-    height: 280px;
-  }
-}
-
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.icon-btn {
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid #e0ded9;
-  background: #ffffff;
-  color: #37352f;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.icon-btn:hover {
-  background: #f1f0ec;
-}
-
-.unlock-btn {
-  background: #37352f;
-  color: #ffffff;
-  border-color: #37352f;
-}
-
-.unlock-btn:hover {
-  background: #2f2d28;
-}
-
-.guest-banner {
-  background: #eef2ff;
-  color: #3730a3;
-  border: 1px solid #c7d2fe;
-  border-radius: 10px;
-  padding: 9px 14px;
-  font-size: 0.85rem;
-  text-align: center;
-  margin-bottom: 16px;
-}
-
-.browse-buttons {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1.6fr 1fr;
-  gap: 10px;
-}
-
-.nav-btn {
-  border: 1px solid #d6d3cd;
-  background: #ffffff;
-  color: #37352f;
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.nav-btn:hover {
-  background: #f1f0ec;
+  color: #d3d1cb;
 }
 
 .footer-note {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #9b9a97;
 }
 
@@ -400,7 +423,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 15, 15, 0.35);
+  background: rgba(15, 15, 15, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,36 +433,46 @@ body {
 
 .modal-box {
   background: #ffffff;
-  border-radius: 14px;
+  border: 1px solid #e9e9e7;
+  border-radius: 8px;
   padding: 24px;
   width: 100%;
   max-width: 360px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 15, 15, 0.08);
 }
 
 .modal-box h2 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
 .modal-sub {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: #787774;
   margin-bottom: 14px;
 }
 
 .password-input {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid #d6d3cd;
-  font-size: 0.95rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d3d1cb;
+  background: #fbfbfa;
+  color: #37352f;
+  font-size: 0.92rem;
   margin-bottom: 10px;
 }
 
+.password-input:focus {
+  outline: none;
+  border-color: #2383e2;
+  background: #ffffff;
+}
+
 .error-text {
-  color: #e03e3e;
-  font-size: 0.82rem;
+  color: #eb5757;
+  font-size: 0.8rem;
   margin-bottom: 10px;
 }
 
@@ -451,14 +484,13 @@ body {
 
 /* Mini Memory Game */
 .game-box {
-  background: #ffffff;
-  border: 1px solid #e6e4de;
-  border-radius: 14px;
+  background: #fbfbfa;
+  border: 1px solid #e9e9e7;
+  border-radius: 8px;
   padding: 24px;
   width: 100%;
   max-width: 420px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(15, 15, 15, 0.05);
 }
 
 .game-header {
@@ -469,11 +501,12 @@ body {
 }
 
 .game-header h2 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .game-stats {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #787774;
   margin-bottom: 16px;
 }
@@ -481,30 +514,47 @@ body {
 .game-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 18px;
 }
 
 .game-tile {
   aspect-ratio: 1;
-  border: 1px solid #e0ded9;
-  border-radius: 10px;
-  background: #f7f6f3;
-  font-size: 1.5rem;
+  border: 1px solid #e0dfdc;
+  border-radius: 6px;
+  background: #f1f1ef;
+  font-size: 1.45rem;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.15s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.game-tile:hover {
+  background: #e9e9e7;
 }
 
 .game-tile.open {
   background: #ffffff;
-  border-color: #c7d2fe;
+  border-color: #d3e5ef;
 }
 
 .game-tile.matched {
-  background: #dcfce7;
-  border-color: #86efac;
+  background: #dbeddb;
+  border-color: #b9ddb9;
 }
 
-.game-tile:hover {
-  transform: scale(1.03);
+/* Mobile tweaks */
+@media (max-width: 520px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rating-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-container {
+    height: 300px;
+  }
 }
