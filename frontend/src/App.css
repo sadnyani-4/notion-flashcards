@@ -1,194 +1,320 @@
-/* Notion Typography & Base */
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background-color: #ffffff;
-  color: #37352f;
+  padding: 0;
 }
 
-.App {
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background-color: #f7f6f3;
+  color: #37352f;
+  min-height: 100vh;
+}
+
+.app-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.app-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.course-select {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0ded9;
+  background: #ffffff;
+  color: #37352f;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.stat-pill {
+  background: #ffffff;
+  border: 1px solid #e8e6e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #787774;
+  margin-top: 2px;
+}
+
+.stat-pill.due .stat-num { color: #2f6fdb; }
+.stat-pill.new .stat-num { color: #6b5ce7; }
+.stat-pill.learning .stat-num { color: #d9730d; }
+.stat-pill.mastered .stat-num { color: #0f7b6c; }
+
+.main-area {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  padding: 20px;
-  position: relative; /* For absolute positioning of logout btn */
 }
 
-h1 {
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 40px;
-  letter-spacing: -0.01em;
-}
-
-/* --- NEW: Config Screen Styles --- */
-.config-container {
-  background-color: #f7f6f3; /* Light gray background for setup */
-}
-
-.config-card {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 12px;
-  border: 1px solid rgba(55, 53, 47, 0.09);
-  box-shadow: 0 4px 20px rgba(15, 15, 15, 0.05);
-  max-width: 400px;
-  width: 90%;
-  text-align: left;
-}
-
-.config-card h2 { margin-top: 0; font-size: 24px; }
-.config-card p { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
-
-.config-card input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid rgba(55, 53, 47, 0.16);
-  border-radius: 6px;
-  box-sizing: border-box;
-  font-size: 14px;
-  outline: none;
-}
-
-.config-card input:focus {
-  border-color: #2eaadc; /* Notion blue highlight */
-}
-
-.help-text {
-  margin-top: 20px;
-  font-size: 0.75rem !important;
-  color: #adaba7 !important;
-  text-align: center;
-}
-
-/* --- NEW: Navigation/Header --- */
-.nav-header {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-}
-
-.logout-link {
-  background: none;
-  border: none;
-  color: #adaba7;
-  cursor: pointer;
-  font-size: 0.85rem;
-  padding: 4px 8px;
-}
-
-.logout-link:hover { 
-  color: #37352f; 
-  background: rgba(55, 53, 47, 0.08);
-  border-radius: 4px;
-}
-
-/* --- EXISTING: Flashcard Styles --- */
 .card-container {
-  perspective: 1000px;
-  width: 400px;
-  height: 280px;
-  margin-bottom: 30px;
+  width: 100%;
+  height: 320px;
+  perspective: 1200px;
+  cursor: pointer;
+  margin-bottom: 20px;
 }
 
 .card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
-  cursor: pointer;
 }
 
-.card-inner.flipped {
+.card-container.flipped .card-inner {
   transform: rotateY(180deg);
 }
 
-.card-front, .card-back {
+.card-front,
+.card-back {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   backface-visibility: hidden;
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 15, 15, 0.05);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: #fcfcfb;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.course-badge {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.lecture-badge {
+  background: #f1f0ec;
+  color: #55534e;
+}
+
+.status-badge.status-new {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.status-badge.status-learning {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.status-badge.status-mastered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.answer-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #787774;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.card-text {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
-  box-sizing: border-box;
-  border-radius: 8px;
-  border: 1px solid rgba(55, 53, 47, 0.09);
-  box-shadow: rgba(15, 15, 15, 0.05) 0px 1px 2px;
-  font-size: 18px;
-  line-height: 1.5;
   text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  overflow-y: auto;
+  white-space: pre-wrap;
 }
 
-.card-front { background: white; }
-.card-back {
-  background: #f7f6f3;
-  transform: rotateY(180deg);
+.card-hint {
+  font-size: 0.78rem;
+  color: #9b9a97;
+  text-align: center;
+  margin-top: 12px;
 }
 
-.button-group {
+.rating-area {
+  width: 100%;
+  min-height: 60px;
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
-  animation: fadeIn 0.3s ease;
+  justify-content: center;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.rating-buttons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
 }
 
-.study-btn {
-  padding: 8px 16px;
-  border-radius: 4px;
-  border: 1px solid rgba(55, 53, 47, 0.16);
+.rate-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 8px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.rate-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.rate-btn small {
+  font-size: 0.72rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.rate-btn.again { background: #e03e3e; }
+.rate-btn.hard { background: #d9730d; }
+.rate-btn.good { background: #2f6fdb; }
+.rate-btn.easy { background: #0f7b6c; }
+
+.primary-btn {
+  background: #37352f;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  background: white;
-  transition: all 0.2s ease;
 }
 
-.study-btn.again { color: #eb5757; }
-.study-btn.hard { color: #d9730d; }
-.study-btn.good { color: #2eaadc; }
-.study-btn.easy { color: #0f7b6c; }
-
-.study-btn:hover {
-  background: #f1f1f1;
-  transform: translateY(-2px);
+.primary-btn:hover {
+  opacity: 0.9;
 }
 
-.hint {
-  color: #adaba7;
-  font-size: 14px;
-  margin-top: 20px;
+.show-answer-btn {
+  width: 100%;
+}
+
+.empty-state {
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 14px;
+  padding: 40px 28px;
+  text-align: center;
+  width: 100%;
+}
+
+.empty-state h2 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #787774;
+  margin-bottom: 20px;
+}
+
+.status-message {
+  text-align: center;
+  margin-top: 80px;
+  color: #787774;
 }
 
 .footer {
-  margin-top: 40px;
-  padding-bottom: 20px;
-  border-top: 1px solid rgba(55, 53, 47, 0.09);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-  z-index: 10;
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
-.support-link {
-  margin-left: 8px;
-  color: #d9730d; /* Notion's orange/brown for a "coffee" feel */
-  text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.2s;
-}
-
-.support-link:hover {
+.link-btn {
+  background: none;
+  border: none;
+  color: #787774;
+  font-size: 0.82rem;
+  cursor: pointer;
   text-decoration: underline;
-  opacity: 0.8;
+}
+
+.link-btn:hover {
+  color: #37352f;
+}
+
+.divider {
+  color: #c7c6c2;
+}
+
+@media (max-width: 520px) {
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rating-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-container {
+    height: 280px;
+  }
 }
