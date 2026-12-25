@@ -326,3 +326,185 @@ body {
     height: 280px;
   }
 }
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0ded9;
+  background: #ffffff;
+  color: #37352f;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: #f1f0ec;
+}
+
+.unlock-btn {
+  background: #37352f;
+  color: #ffffff;
+  border-color: #37352f;
+}
+
+.unlock-btn:hover {
+  background: #2f2d28;
+}
+
+.guest-banner {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.browse-buttons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+.nav-btn {
+  border: 1px solid #d6d3cd;
+  background: #ffffff;
+  color: #37352f;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #f1f0ec;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: #9b9a97;
+}
+
+/* Unlock modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.modal-box h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.modal-sub {
+  font-size: 0.88rem;
+  color: #787774;
+  margin-bottom: 14px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d6d3cd;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.error-text {
+  color: #e03e3e;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Mini Memory Game */
+.game-box {
+  background: #ffffff;
+  border: 1px solid #e6e4de;
+  border-radius: 14px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(15, 15, 15, 0.05);
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.game-header h2 {
+  font-size: 1.15rem;
+}
+
+.game-stats {
+  font-size: 0.9rem;
+  color: #787774;
+  margin-bottom: 16px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.game-tile {
+  aspect-ratio: 1;
+  border: 1px solid #e0ded9;
+  border-radius: 10px;
+  background: #f7f6f3;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.game-tile.open {
+  background: #ffffff;
+  border-color: #c7d2fe;
+}
+
+.game-tile.matched {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.game-tile:hover {
+  transform: scale(1.03);
+}
