@@ -1,38 +1,72 @@
-﻿# Notion SRS: Full-Stack Spaced Repetition Engine 🧠
+﻿# Notion Flashcards (Spaced Repetition)
 
-A professional-grade flashcard application that uses the **Notion API** as a live backend. This tool implements a Spaced Repetition System (SRS) that syncs study metrics (levels, intervals, and review dates) directly to a Notion database in real-time.
+A lightweight, Notion-inspired flashcard web app with **SM-2 spaced repetition**, automatically synced from a Notion database via **GitHub Actions** and hosted on **GitHub Pages**.
 
+**Live site:** https://sadnyani-4.github.io/notion-flashcards/
 
+## Features
 
-## 🚀 Live Demo
+- **Daily Spaced Repetition Queue:** Uses an SM-2-style algorithm (`Again`, `Hard`, `Good`, `Easy`) so opening the app only shows cards due today.
+- **Automated Notion Sync:** A GitHub Action pulls cards daily at 6:00 AM UTC (and on every push to `main` or manual run) into a static `cards.json` file.
+- **Linked Lecture Support:** Resolves `@`-mentioned/linked Notion pages in the `Lecture` column to their actual page titles.
+- **Course Filtering & Stats:** Filter due cards by course and track `Due Today`, `New`, `Learning`, and `Mastered` counts.
+- **Owner Unlock (Read-Only Guest Mode):** Visitors can flip and browse cards freely—or play a built-in **Mini Memory Match** game—while the spaced-repetition rating buttons stay locked behind a password hash.
+- **Keyboard Shortcuts:**
+  - `Space` — Flip card
+  - `1` / `2` / `3` / `4` — Rate card (`Again` / `Hard` / `Good` / `Easy`) when unlocked and flipped
+  - `ArrowLeft` / `ArrowRight` — Browse previous/next card in guest mode
+- **Progress Backups:** Progress is stored locally in `localStorage` with built-in **Export Progress** and **Import Progress** JSON buttons.
 
-## ✨ Features
-* **Real-time Sync:** Uses Notion `PATCH` requests to update card metadata (Level, Last Reviewed, Times Studied) instantly.
-* **Universal Compatibility:** Support for any Notion database following the required schema.
-* **SaaS Architecture:** Stateless backend proxy handling secure API communication.
-* **Optimized UI:** Built with React, featuring CSS-3D card flip animations and mobile-responsive design.
+## Notion Database Schema
 
-## 🛠️ Technical Stack
-* **Frontend:** React.js, CSS3 (3D Transforms), LocalStorage for session persistence.
-* **Backend:** Node.js, Express.js.
-* **API:** Notion SDK / REST API.
-* **Deployment:** Railway (CI/CD via GitHub Actions).
+Your Notion database should include these properties:
 
-## 🏗️ System Design
-Unlike simple "read-only" integrations, this project implements a **two-way data flow**:
-1. **Fetch:** Querying the database with specific filters to find cards due for review.
-2. **Update:** Dynamically calculating the next study state and pushing a `PATCH` update to the Notion Page properties.
+| Property | Type | Notes |
+| --- | --- | --- |
+| `Question` | Title | Front of the flashcard |
+| `Answer` | Text (`rich_text`) | Back of the flashcard |
+| `Course` | Select | Used for badges and the course filter dropdown |
+| `Lecture` | Text (`rich_text`) | Plain text or linked Notion page mention |
+| `Status` | Select | `New`, `Learning`, or `Mastered` |
+| `Created` | Created time | Creation timestamp |
 
+## Setup & Deployment (GitHub Pages)
 
+1. **Create a Notion internal integration** at https://www.notion.so/profile/integrations and copy the secret token.
+2. **Connect the integration** to your flashcards database via `•••` -> **Connections** (and to any linked lecture pages/databases so their titles can be fetched).
+3. **Add repository secrets** under **Settings -> Secrets and variables -> Actions**:
+   - `NOTION_KEY` — Your Notion integration secret
+   - `NOTION_DATABASE_ID` — The 32-character ID from your database URL
+4. **Enable GitHub Pages** under **Settings -> Pages -> Build and deployment -> Source -> GitHub Actions**.
+5. **Run the workflow:** Push to `main` or manually trigger **Sync Notion & Deploy to GitHub Pages** from the **Actions** tab.
 
----
+## Local Development
 
-## 📖 Setup Your Own
-1. **Duplicate the Template:** [\[Link to Notion Template\]](https://www.notion.so/30962270a2cc809c9cd7e8383f522e4e?v=30962270a2cc803bbdbd000ce73dd7c4&source=copy_link)
-2. **Create Integration:** Head to [Notion My-Integrations](https://www.notion.so/my-integrations) and create an internal integration.
-3. **Connect Database:** On your Notion page, go to `...` -> `Connect to` -> [Your Integration Name].
-4. **Run Locally:**
-   ```bash
-   git clone https://github.com/sadnyani-4/notion-cards.git
-   npm install
-   npm start
+```bash
+# 1. Sync cards locally (requires NOTION_KEY and NOTION_DATABASE_ID in .env)
+node scripts/sync-notion.js
+
+# 2. Run the React frontend
+cd frontend
+npm install
+npm start
+```
+
+To build the production bundle manually:
+
+```bash
+cd frontend
+npm run build
+```
+
+## Updating the Owner Unlock Password
+
+The password is stored as a SHA-256 hash (`OWNER_PASSWORD_HASH`) in `frontend/src/App.js`. Generate a new hash with:
+
+```bash
+node -e "console.log(require('crypto').createHash('sha256').update('YOUR_PASSWORD').digest('hex'))"
+```
+
+Replace `OWNER_PASSWORD_HASH` in `frontend/src/App.js` with the output and push to `main`.
+
+> **Note:** Since GitHub Pages is static, this lock is meant to prevent accidental edits from casual visitors rather than provide backend-grade authentication. Progress is saved per browser in `localStorage`.
