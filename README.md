@@ -6,13 +6,6 @@ A professional-grade flashcard application that uses the **Notion API** as a liv
 
 ## 🚀 Live Demo
 
-### ⚡ Quick Start (Demo Mode)
-To test the app instantly without setting up your own integration, use these demo credentials:
-* **Integration Secret:** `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`
-* **Database ID:** `30962270a2cc809c9cd7e8383f522e4e`
-
----
-
 ## ✨ Features
 * **Real-time Sync:** Uses Notion `PATCH` requests to update card metadata (Level, Last Reviewed, Times Studied) instantly.
 * **Universal Compatibility:** Support for any Notion database following the required schema.
