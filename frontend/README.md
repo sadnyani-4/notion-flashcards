@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# Notion Flashcards (Spaced Repetition)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A lightweight, Notion-inspired flashcard web app with **SM-2 spaced repetition**, automatically synced from a Notion database via **GitHub Actions** and hosted on **GitHub Pages**.
 
-## Available Scripts
+**Live site:** [https://sadnyani-4.github.io/notion-flashcards/](https://sadnyani-4.github.io/notion-flashcards/)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Daily Spaced Repetition Queue:** Uses an SM-2–style algorithm (`Again`, `Hard`, `Good`, `Easy`) so opening the app only shows cards due today.
+- **Automated Notion Sync:** A GitHub Action pulls cards daily at 6:00 AM UTC (and on every push to `main` or manual run) into a static `cards.json` file.
+- **Linked Lecture Support:** Resolves `@`-mentioned/linked Notion pages in the `Lecture` column to their actual page titles.
+- **Course Filtering & Stats:** Filter due cards by course and track `Due Today`, `New`, `Learning`, and `Mastered` counts.
+- **Owner Unlock (Read-Only Guest Mode):** Visitors can flip and browse cards freely—or play a built-in **Mini Memory Match** game—while the spaced-repetition rating buttons stay locked behind a password hash.
+- **Keyboard Shortcuts:**
+  - `Space` — Flip card
+  - `1` / `2` / `3` / `4` — Rate card (`Again` / `Hard` / `Good` / `Easy`) when unlocked and flipped
+  - `←` / `→` — Browse previous/next card in guest mode
+- **Progress Backups:** Progress is stored locally in `localStorage` with built-in **Export Progress** and **Import Progress** JSON buttons.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Notion Database Schema
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Your Notion database should include these properties:
 
-### `npm run build`
+| Property | Type | Notes |
+| --- | --- | --- |
+| `Question` | Title | Front of the flashcard |
+| `Answer` | Text (`rich_text`) | Back of the flashcard |
+| `Course` | Select | Used for badges and the course filter dropdown |
+| `Lecture` | Text (`rich_text`) | Plain text or linked Notion page mention |
+| `Status` | Select | `New`, `Learning`, or `Mastered` |
+| `Created` | Created time | Creation timestamp |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Setup & Deployment (GitHub Pages)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Create a Notion internal integration** at [notion.so/profile/integrations](https://www.notion.so/profile/integrations) and copy the secret token.
+2. **Connect the integration** to your flashcards database via `•••` → **Connections** (and to any linked lecture pages/databases so their titles can be fetched).
+3. **Add repository secrets** under **Settings → Secrets and variables → Actions**:
+   - `NOTION_KEY` — Your Notion integration secret
+   - `NOTION_DATABASE_ID` — The 32-character ID from your database URL
+4. **Enable GitHub Pages** under **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+5. **Run the workflow:** Push to `main` or manually trigger **Sync Notion & Deploy to GitHub Pages** from the **Actions** tab.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Local Development
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+# 1. Sync cards locally (requires NOTION_KEY and NOTION_DATABASE_ID in .env)
+node scripts/sync-notion.js
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# 2. Run the React frontend
+cd frontend
+npm install
+npm start
