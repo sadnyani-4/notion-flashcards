@@ -131,6 +131,19 @@ function App() {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("srs_theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("srs_theme", theme);
+  }, [theme]);
 
   // Lock / Unlock & Mini-game states
   const [isUnlocked, setIsUnlocked] = useState(
@@ -382,6 +395,13 @@ function App() {
               </option>
             ))}
           </select>
+          <button
+            className="icon-btn theme-toggle"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? "Light" : "Dark"}
+          </button>
           <button
             className="icon-btn"
             onClick={() => setShowGame((g) => !g)}
