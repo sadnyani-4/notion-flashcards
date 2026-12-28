@@ -142,6 +142,7 @@ body {
 
 .filter-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
@@ -162,6 +163,11 @@ body {
 .course-select:hover,
 .icon-btn:hover {
   background: var(--surface-hover);
+}
+
+.course-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .unlock-btn {

@@ -128,6 +128,7 @@ function App() {
   const [browseIndex, setBrowseIndex] = useState(0);
   const [practiceAhead, setPracticeAhead] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState("All");
+  const [selectedLecture, setSelectedLecture] = useState("All");
   const [isFlipped, setIsFlipped] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -189,10 +190,30 @@ function App() {
     return ["All", ...Array.from(set).sort()];
   }, [mergedCards]);
 
-  const scopedCards = useMemo(() => {
-    if (selectedCourse === "All") return mergedCards;
-    return mergedCards.filter((c) => (c.course || "General") === selectedCourse);
+  const lectures = useMemo(() => {
+    const courseCards =
+      selectedCourse === "All"
+        ? mergedCards
+        : mergedCards.filter((c) => (c.course || "General") === selectedCourse);
+    const set = new Set(
+      courseCards
+        .map((c) => (typeof c.lecture === "string" ? c.lecture.trim() : ""))
+        .filter(Boolean)
+    );
+    return ["All", ...Array.from(set).sort((a, b) => a.localeCompare(b))];
   }, [mergedCards, selectedCourse]);
+
+  const scopedCards = useMemo(() => {
+    return mergedCards.filter((c) => {
+      if (selectedCourse !== "All" && (c.course || "General") !== selectedCourse) {
+        return false;
+      }
+      if (selectedLecture !== "All" && (c.lecture || "") !== selectedLecture) {
+        return false;
+      }
+      return true;
+    });
+  }, [mergedCards, selectedCourse, selectedLecture]);
 
   const stats = useMemo(() => {
     let due = 0;
@@ -226,7 +247,7 @@ function App() {
     setBrowseIndex(0);
     setIsFlipped(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cards, selectedCourse, practiceAhead]);
+  }, [cards, selectedCourse, selectedLecture, practiceAhead]);
 
   // In Owner mode show the due queue; in Guest mode let them swipe/browse all scoped cards
   const currentCard = useMemo(() => {
@@ -386,12 +407,26 @@ function App() {
             value={selectedCourse}
             onChange={(e) => {
               setSelectedCourse(e.target.value);
+              setSelectedLecture("All");
               setPracticeAhead(false);
             }}
           >
             {courses.map((course) => (
               <option key={course} value={course}>
                 {course === "All" ? "All Courses" : course}
+              </option>
+            ))}
+          </select>
+          <select
+            className="course-select"
+            value={selectedLecture}
+            onChange={(e) => setSelectedLecture(e.target.value)}
+            disabled={lectures.length <= 1}
+            title={lectures.length <= 1 ? "No lectures in this course" : "Filter by lecture"}
+          >
+            {lectures.map((lecture) => (
+              <option key={lecture} value={lecture}>
+                {lecture === "All" ? "All Lectures" : lecture}
               </option>
             ))}
           </select>
