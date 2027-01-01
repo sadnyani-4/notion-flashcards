@@ -271,8 +271,8 @@ function App() {
       setTimeout(() => {
         setSessionQueue((prev) => {
           const rest = prev.slice(1);
-          if (rating === 1) {
-            const insertAt = Math.min(rest.length, 2);
+          if (rating === 1 || rating === 2) {
+            const insertAt = Math.min(rest.length, rating === 1 ? 2 : 4);
             return [...rest.slice(0, insertAt), currentCard.id, ...rest.slice(insertAt)];
           }
           return rest;
